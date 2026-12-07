@@ -204,7 +204,6 @@ function ArabicValuesSection() {
 
         {/* Pause hint */}
         <p className="text-center text-xs text-slate-400 mb-5 italic">
-          Hover any card to pause the shuffle
         </p>
 
         <motion.ul
@@ -280,24 +279,46 @@ function ArabicValuesSection() {
 
 /* ── Home Component ──────────────────────────────────────────────── */
 export default function Home() {
+  const bismillahAudioRef = useRef(null);
+
+  useEffect(() => {
+    const audio = bismillahAudioRef.current;
+    if (!audio) return undefined;
+
+    const playOnPageClick = () => {
+      audio.play().catch((error) => {
+        console.warn('Bismillah audio could not play after a page click.', error);
+      });
+    };
+
+    document.addEventListener('click', playOnPageClick, { once: true });
+    return () => {
+      document.removeEventListener('click', playOnPageClick);
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
+
   return (
     <LandingLayout>
-
+      <audio ref={bismillahAudioRef} preload="auto">
+        <source src="/bismillah-ir-rahman-ir-rahim.flac" type="audio/flac" />
+      </audio>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-[88vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[80vh] flex items-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/Background image.png')" }}
         />
         <div className="absolute inset-0 bg-white/75" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-16 grid lg:grid-cols-2 gap-12 items-center w-full">
+        <div className="relative mx-auto max-w-7xl px-5 py-10 sm:py-12 grid lg:grid-cols-2 gap-10 items-center w-full">
           {/* Left */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-[#1e3a8a]/10 border border-[#1e3a8a]/20 text-[#1e3a8a] px-3.5 py-1.5 rounded text-xs font-semibold mb-6 tracking-wide"
+              className="inline-flex items-center gap-2 bg-[#1e3a8a]/10 border border-[#1e3a8a]/20 text-[#1e3a8a] px-3.5 py-1.5 rounded text-xs font-semibold mb-4 tracking-wide"
             >
               <Star size={11} className="fill-[#1e3a8a] text-[#1e3a8a]" />
               Excellence &middot; Faith &middot; Character
@@ -306,7 +327,7 @@ export default function Home() {
             <motion.h1
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl xl:text-[56px] font-bold text-slate-900 leading-[1.12] mb-5 tracking-tight"
+              className="text-4xl sm:text-5xl xl:text-[56px] font-bold text-slate-900 leading-[1.12] mb-4 tracking-tight"
             >
               Shaping Minds,<br />
               <span className="text-[#1e3a8a]">Inspiring Souls</span>
@@ -315,7 +336,7 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="text-black font-bold text-base leading-relaxed mb-8 max-w-md"
+              className="text-black font-bold text-base leading-relaxed mb-6 max-w-md"
             >
               An-Naheem Academy delivers world-class JSS and SS education rooted in Islamic values —
               preparing students to excel in both Deen and Dunya.
@@ -338,12 +359,18 @@ export default function Home() {
               >
                 Learn More
               </Link>
+              <Link
+                to="/eportal"
+                className="inline-flex items-center gap-2 border border-[#1e3a8a]/25 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-[#1e3a8a] shadow-sm transition hover:bg-blue-100 rounded-lg"
+              >
+                Student Portal <ChevronRight size={15} />
+              </Link>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="flex flex-wrap gap-6 mt-10 pt-8 border-t border-slate-200"
+              className="flex flex-wrap gap-6 mt-8 pt-6 border-t border-slate-200"
             >
               {STATS.map(({ value, label }) => (
                 <div key={label}>

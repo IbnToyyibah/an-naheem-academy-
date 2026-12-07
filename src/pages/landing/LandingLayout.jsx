@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Menu, X, Search, GraduationCap, Phone, Mail,
-  MapPin, Facebook, Twitter, Youtube, ChevronUp,
+  Menu, X, Search, Phone, Mail,
+  MapPin, Facebook, Twitter, Youtube, ChevronUp, ArrowUpRight,
 } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -11,6 +11,11 @@ const NAV_LINKS = [
   { to: '/about', label: 'About' },
   { to: '/admissions', label: 'Admissions' },
   { to: '/contact', label: 'Contact' },
+];
+
+const MOBILE_NAV_LINKS = [
+  ...NAV_LINKS,
+  { to: '/eportal', label: 'E-Portal' },
 ];
 
 export default function LandingLayout({ children }) {
@@ -46,14 +51,14 @@ export default function LandingLayout({ children }) {
 
       {/* Navbar */}
       <header className={`sticky top-0 z-50 bg-white border-b border-slate-200 transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}>
-        <nav className="mx-auto flex max-w-7xl items-center gap-6 px-6 h-16 relative">
+        <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 h-16 relative sm:gap-6 sm:px-6">
 
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-3 shrink-0 min-w-0">
+          <Link to="/" className="flex items-center gap-2 shrink-0 min-w-0 sm:gap-3">
             <img src="/Annaheem.jpeg.png" alt="An-Naheem Academy"
-              className="h-16 w-16 object-contain rounded-full ring-2 ring-blue-100 shrink-0" />
-            <div className="leading-none hidden sm:block">
-              <div className="font-extrabold text-2xl text-blue-800 tracking-tight">AN-NAHEEM ACADEMY</div>
+              className="h-12 w-12 object-contain rounded-full ring-2 ring-blue-100 shrink-0 sm:h-16 sm:w-16" />
+            <div className="leading-none whitespace-nowrap">
+              <div className="font-extrabold text-sm text-blue-800 tracking-tight sm:text-2xl">AN-NAHEEM ACADEMY</div>
             </div>
           </Link>
 
@@ -89,17 +94,10 @@ export default function LandingLayout({ children }) {
             </button>
           </div>
 
-          {/* Login buttons */}
-          <div className="hidden md:flex items-center gap-2">
-            <Link to="/admin-login"
-              className="px-4 py-1.5 text-sm font-semibold text-slate-700 border border-slate-200 rounded-lg hover:border-blue-300 hover:text-[#1e3a8a] hover:bg-blue-50 transition-all duration-200">
-              Admin
-            </Link>
-            <Link to="/parent-login"
-              className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-lg hover:bg-[#1e40af] transition-all duration-200 shadow-sm">
-              <GraduationCap size={15} /> Parent Login
-            </Link>
-          </div>
+          <Link to="/eportal"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1e40af]">
+            School Portal <ArrowUpRight size={15} />
+          </Link>
 
           {/* Mobile hamburger */}
           <button className="md:hidden p-2 text-slate-600 hover:text-[#1e3a8a] hover:bg-blue-50 rounded-lg transition-all"
@@ -117,7 +115,7 @@ export default function LandingLayout({ children }) {
               exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }}
               className="overflow-hidden border-t border-slate-100 md:hidden bg-white">
               <div className="px-5 py-4 grid gap-1.5">
-                {NAV_LINKS.map(({ to, label }, i) => (
+                {MOBILE_NAV_LINKS.map(({ to, label }, i) => (
                   <motion.div key={to} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}>
                     <NavLink to={to} end={to === '/'}
@@ -129,16 +127,6 @@ export default function LandingLayout({ children }) {
                     </NavLink>
                   </motion.div>
                 ))}
-                <div className="grid grid-cols-2 gap-2 mt-2 pt-3 border-t border-slate-100">
-                  <Link to="/admin-login"
-                    className="text-center py-2.5 text-sm font-semibold border border-slate-200 rounded-lg text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-[#1e3a8a] transition-all">
-                    Admin
-                  </Link>
-                  <Link to="/parent-login"
-                    className="text-center py-2.5 text-sm font-semibold bg-[#1e3a8a] text-white rounded-lg hover:bg-[#1e40af] transition-all">
-                    Parent Login
-                  </Link>
-                </div>
               </div>
             </motion.div>
           )}
@@ -179,7 +167,7 @@ export default function LandingLayout({ children }) {
             <h4 className="text-white text-xs font-bold uppercase tracking-widest mb-5">Quick Links</h4>
             <ul className="grid gap-2.5">
               {[['/', 'Home'], ['/about', 'About Us'], ['/admissions', 'Admissions'],
-              ['/parent-login', 'Parent Portal'], ['/admin-login', 'Admin Login']].map(([to, label]) => (
+              ['/eportal', 'E-Portal']].map(([to, label]) => (
                 <li key={to}>
                   <Link to={to} className="text-sm text-white font-bold hover:text-sky-300 transition-colors duration-200 flex items-center gap-2 group">
                     <span className="h-px w-3 bg-sky-400 inline-block group-hover:w-5 transition-all duration-200 shrink-0" />{label}
